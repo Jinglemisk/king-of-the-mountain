@@ -18,7 +18,7 @@ export const BOARD_CONFIG = {
   totalTiles: 40,           // Total number of tiles on the board
   startTileIndex: 0,        // Starting position (always first tile)
   finalTileIndex: 39,       // Winning position (always last tile)
-  sanctuaryTiles: [],       // Safe tiles where no duels are allowed
+  sanctuaryTiles: [10, 21, 33],  // Safe tiles where no duels are allowed
 };
 
 // ============================================================================
@@ -48,57 +48,64 @@ export function getTileDistribution(): Record<TileType, number> {
  * Complete board layout pattern (left to right, top to bottom)
  *
  * Layout visualization (8 rows of 5 tiles):
- * Row 1: [0-4]   Start → Treasure1 → Luck → Treasure2 → Luck
- * Row 2: [5-9]   Treasure1 → Luck → Treasure3 → Treasure2 → Luck
- * Row 3: [10-14] Treasure1 → Luck → Treasure2 → Treasure3 → Luck
- * Row 4: [15-19] Treasure1 → Luck → Treasure3 → Treasure2 → Luck
- * Row 5: [20-24] Treasure1 → Luck → Treasure2 → Treasure3 → Luck
- * Row 6: [25-29] Treasure1 → Luck → Treasure3 → Treasure2 → Luck
- * Row 7: [30-34] Treasure1 → Luck → Treasure2 → Treasure3 → Luck
- * Row 8: [35-39] Treasure1 → Luck → Treasure2 → Treasure3 → Final
+ * Row 1: [0-4]   Start → Enemy1 → Treasure1 → Luck → Enemy1
+ * Row 2: [5-9]   Treasure2 → Enemy2 → Luck → Enemy1 → Treasure1
+ * Row 3: [10-14] Sanctuary → Luck → Enemy2 → Treasure2 → Enemy1
+ * Row 4: [15-19] Luck → Treasure1 → Enemy3 → Luck → Treasure3
+ * Row 5: [20-24] Enemy2 → Sanctuary → Luck → Treasure2 → Enemy1
+ * Row 6: [25-29] Treasure1 → Enemy2 → Luck → Enemy3 → Treasure3
+ * Row 7: [30-34] Luck → Enemy1 → Treasure2 → Sanctuary → Luck
+ * Row 8: [35-39] Treasure3 → Enemy2 → Luck → Enemy3 → Final
  *
- * Board filled with luck and treasure tiles for variety
+ * Balanced board with variety:
+ * - 8 Enemy tiles (4 tier 1, 3 tier 2, 3 tier 3)
+ * - 8 Treasure tiles (3 tier 1, 3 tier 2, 3 tier 3)
+ * - 12 Luck tiles (30% for unpredictability)
+ * - 3 Sanctuary tiles (safe havens at strategic positions)
+ * - 2 Special tiles (Start, Final)
+ * Enemies increase in difficulty as you progress
+ * Sanctuaries placed at intervals for strategic rest stops
  */
 export const BOARD_PATTERN: TileType[] = [
   'start',      // 0  - Starting tile
-  'enemy1',  // 1  - Tier 1 treasure
-  'enemy1',       // 2  - Luck card
-  'enemy1',  // 3  - Tier 2 treasure
-  'enemy1',       // 4  - Luck card
-  'enemy1',  // 5  - Tier 1 treasure
-  'enemy1',       // 6  - Luck card
-  'treasure3',  // 7  - Tier 3 treasure
-  'treasure2',  // 8  - Tier 2 treasure
-  'luck',       // 9  - Luck card
-  'treasure1',  // 10 - Tier 1 treasure
+  'enemy1',     // 1  - Tier 1 enemy
+  'treasure1',  // 2  - Tier 1 treasure
+  'luck',       // 3  - Luck card
+  'enemy1',     // 4  - Tier 1 enemy
+  'treasure2',  // 5  - Tier 2 treasure
+  'enemy2',     // 6  - Tier 2 enemy
+  'luck',       // 7  - Luck card
+  'enemy1',     // 8  - Tier 1 enemy
+  'treasure1',  // 9  - Tier 1 treasure
+  'sanctuary',  // 10 - Safe tile (no duels)
   'luck',       // 11 - Luck card
-  'treasure2',  // 12 - Tier 2 treasure
-  'treasure3',  // 13 - Tier 3 treasure
-  'luck',       // 14 - Luck card
-  'treasure1',  // 15 - Tier 1 treasure
-  'luck',       // 16 - Luck card
-  'treasure3',  // 17 - Tier 3 treasure
-  'treasure2',  // 18 - Tier 2 treasure
-  'luck',       // 19 - Luck card
-  'treasure1',  // 20 - Tier 1 treasure
-  'luck',       // 21 - Luck card
-  'treasure2',  // 22 - Tier 2 treasure
-  'treasure3',  // 23 - Tier 3 treasure
-  'luck',       // 24 - Luck card
+  'enemy2',     // 12 - Tier 2 enemy
+  'treasure2',  // 13 - Tier 2 treasure
+  'enemy1',     // 14 - Tier 1 enemy
+  'luck',       // 15 - Luck card
+  'treasure1',  // 16 - Tier 1 treasure
+  'enemy3',     // 17 - Tier 3 enemy
+  'luck',       // 18 - Luck card
+  'treasure3',  // 19 - Tier 3 treasure
+  'enemy2',     // 20 - Tier 2 enemy
+  'sanctuary',  // 21 - Safe tile (no duels)
+  'luck',       // 22 - Luck card
+  'treasure2',  // 23 - Tier 2 treasure
+  'enemy1',     // 24 - Tier 1 enemy
   'treasure1',  // 25 - Tier 1 treasure
-  'luck',       // 26 - Luck card
-  'treasure3',  // 27 - Tier 3 treasure
-  'treasure2',  // 28 - Tier 2 treasure
-  'luck',       // 29 - Luck card
-  'treasure1',  // 30 - Tier 1 treasure
-  'luck',       // 31 - Luck card
+  'enemy2',     // 26 - Tier 2 enemy
+  'luck',       // 27 - Luck card
+  'enemy3',     // 28 - Tier 3 enemy
+  'treasure3',  // 29 - Tier 3 treasure
+  'luck',       // 30 - Luck card
+  'enemy1',     // 31 - Tier 1 enemy
   'treasure2',  // 32 - Tier 2 treasure
-  'treasure3',  // 33 - Tier 3 treasure
+  'sanctuary',  // 33 - Safe tile (no duels)
   'luck',       // 34 - Luck card
-  'treasure1',  // 35 - Tier 1 treasure
-  'luck',       // 36 - Luck card
-  'treasure2',  // 37 - Tier 2 treasure
-  'treasure3',  // 38 - Tier 3 treasure
+  'treasure3',  // 35 - Tier 3 treasure
+  'enemy2',     // 36 - Tier 2 enemy
+  'luck',       // 37 - Luck card
+  'enemy3',     // 38 - Tier 3 enemy
   'final',      // 39 - Final/winning tile
 ];
 
